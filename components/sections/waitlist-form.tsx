@@ -8,12 +8,16 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Container } from "@/components/ui/container"
 import { Check, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { useTranslations } from "next-intl"
-import { useState, useMemo, useEffect } from "react"
+import { useTranslations, useLocale } from "next-intl"
+import { useState, useMemo, useRef } from "react"
 import { toast } from "sonner"
+import { requireAcceptedSubmission } from "@/lib/submission"
+import { trackAcceptedForm } from "@/lib/analytics"
 
 const WaitlistForm = () => {
     const t = useTranslations('waitlist')
+    const locale = useLocale()
+    const submissionState = useRef<'idle' | 'pending' | 'accepted'>('idle')
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [isSuccess, setIsSuccess] = useState(false)
 
@@ -51,6 +55,8 @@ const WaitlistForm = () => {
     const role = form.watch("role")
 
     async function onSubmit(data: FormValues) {
+        if (submissionState.current !== 'idle') return
+        submissionState.current = 'pending'
         setIsSubmitting(true)
 
         try {
@@ -58,6 +64,7 @@ const WaitlistForm = () => {
                 '/api/waitlist',
                 {
                     method: 'POST',
+                    signal: AbortSignal.timeout(20000),
                     headers: {
                         'Content-Type': 'application/json',
                     },
@@ -65,41 +72,18 @@ const WaitlistForm = () => {
                 }
             )
 
-            const result = await response.json()
-
-            if (!result.success) {
-                throw new Error(result.message || 'Submission failed')
-            }
-
+            await requireAcceptedSubmission(response)
+            submissionState.current = 'accepted'
             setIsSuccess(true)
-        } catch (error) {
+            trackAcceptedForm('waitlist', locale)
+        } catch {
+            submissionState.current = 'idle'
             toast.error(t('errors.submissionFailed'))
         } finally {
             setIsSubmitting(false)
         }
     }
 
-
-    useEffect(() => {
-        if (isSuccess) {
-            // Google Ads Conversion Tracking
-            if (typeof window !== 'undefined') {
-                // Ensure dataLayer exists
-                (window as any).dataLayer = (window as any).dataLayer || [];
-                // Define gtag if necessary
-                function gtag(...args: any[]) {
-                    (window as any).dataLayer.push(arguments);
-                }
-
-                // Fire event
-                gtag('event', 'conversion', {
-                    'send_to': 'AW-17872653028/4MWECN6UpOIbEOSVrMpC',
-                    'value': 1.0,
-                    'currency': 'TRY'
-                });
-            }
-        }
-    }, [isSuccess]);
 
     if (isSuccess) {
 
