@@ -1,0 +1,120 @@
+{
+  "slug": "google-ads-search-partners-audit-tools-agencies-2026",
+  "status": "published",
+  "title": "Google Ads Search Partners Audit Tools for Agencies: 2026 Buyer's Guide",
+  "description": "Compare Google Ads Search Partners audit tools for traffic quality, network performance and human-approved optimization with an agency buying checklist.",
+  "summary": "Compare placement visibility, qualified conversion performance and approval-controlled optimization across client accounts.",
+  "category": "Google Ads Audit Software",
+  "datePublished": "2026-12-15",
+  "readingTimeMinutes": 6,
+  "intro": "The right Google Ads Search Partners audit tool depends on your team's operational gap. Google Ads provides network settings and reporting. Optmyzr offers multidimensional performance comparisons, while Opteo documents configurable recommendations for switching off Search Partners. TruOpt.ai is worth evaluating when broader account audits, Guardian alerts and human-approved recommendations are the priority. Before buying software, establish whether partner traffic contributes qualified business outcomes.",
+  "takeaways": [
+    "Compare Google Search and partner traffic using consistent conversion definitions and mature dates.",
+    "Use placement impressions to investigate distribution, not to calculate website-level profitability.",
+    "Evaluate specialist diagnostics separately from account-wide monitoring and approval workflows."
+  ],
+  "sections": [
+    {
+      "heading": "What should a Search Partners audit reveal?",
+      "paragraphs": [
+        "Search Partners extend a Search campaign beyond Google's own search properties. Google's documentation says the option is enabled by default when creating a Search Network campaign and can be disabled in campaign network settings. Review this configuration when launching new client accounts.",
+        "Start by segmenting campaign performance by network. Compare spend, conversions and conversion value, then reconcile lead quality or realized revenue with authorized business records where attribution permits. A cheaper click or form submission is not necessarily a more profitable customer. A small sample is insufficient evidence to reject an entire network."
+      ],
+      "bullets": [
+        "Confirm whether Search Partners are enabled and match the client's agreed strategy.",
+        "Compare network-level cost per conversion and qualified acquisition cost.",
+        "Check sample size, conversion delay and recent campaign changes before recommending exclusions."
+      ]
+    },
+    {
+      "heading": "Placement transparency is not placement ROI",
+      "paragraphs": [
+        "Google's Search Partner Network full placement reporting documentation describes a Content Suitability report containing website placements and impression counts for Search, Shopping and App campaigns. Inclusion depends on reporting thresholds. The listed columns do not establish site-level cost, conversion rate or return on ad spend.",
+        "Use the placement report to investigate distribution and brand suitability. Use network-segmented performance for financial decisions. Do not assume an unfamiliar domain is fraudulent or responsible for a conversion problem. Ask vendors to show exactly which data fields their tools receive."
+      ]
+    },
+    {
+      "heading": "Google Ads Search Partners audit tool comparison",
+      "paragraphs": [
+        "Google Ads — Best fit for teams that independently review campaign configuration, network performance and placement reports. It remains the verification layer when external software is used. The trade-off is manual coordination across accounts.",
+        "Optmyzr — Best to evaluate for analysts who need comparisons across campaign, network and device dimensions. Its Performance Comparison documentation describes these breakdowns. Request a demonstration of separate Google Search and Search Partners results for your campaign types rather than assuming every combination is supported.",
+        "Opteo — Best to evaluate for a recommendation-led workflow. Its Algorithm Settings documentation identifies a Search Partners section for controlling when disabling the network is suggested. Settings govern suggestions rather than directly changing the advertising account. Verify the supporting evidence and actual change scope in a demonstration.",
+        "TruOpt.ai — Best to evaluate when the bottleneck is broader Google Ads account auditing, Guardian alerts, explainable recommendations and human-approved optimization across agency clients. This comparison does not establish dedicated Search Partners reporting, placement-level profitability analysis or network exclusion functionality in TruOpt.ai. Use native or specialist diagnostics where required."
+      ]
+    },
+    {
+      "heading": "Three scenarios that change the buying decision",
+      "paragraphs": [
+        "Local lead generation: A small campaign produces form submissions but few qualified inquiries. Before disabling partners, establish whether the network can be linked to lead quality and whether conversion reporting is mature. A native review may suffice for one account.",
+        "Ecommerce: Partner traffic appears to have attractive acquisition costs, but purchase values differ across networks. Investigate realized revenue, refunds and margin requirements where data permits. A comparison tool is useful if analysts repeatedly build these breakdowns manually.",
+        "Agency portfolio: Clients use different campaign settings and conversion goals. If inconsistent investigation and uncontrolled changes are recurring problems, evaluate an account-wide audit and approval workflow alongside specialist network reports. Avoid a universal exclusion policy."
+      ]
+    },
+    {
+      "heading": "Seven questions to ask before purchasing",
+      "paragraphs": [
+        "Give shortlisted vendors the same authorized account data and request a reproducible explanation of a specific network performance problem, rather than a generic account score."
+      ],
+      "bullets": [
+        "Coverage: Which campaign types and network breakdowns can the tool display?",
+        "Data: Are placement impressions distinguished from cost and conversion metrics?",
+        "Evidence: Can an analyst reproduce findings in Google Ads?",
+        "Timing: How does the workflow handle delayed conversions and sparse samples?",
+        "Controls: Can a marketer review, reject and authorize proposed changes?",
+        "Scale: Can the team organize reviews across its client portfolio?",
+        "Economics: What is the current quote for your account count, and how much verified review effort would it replace?"
+      ]
+    },
+    {
+      "heading": "A practical pilot for agency buyers",
+      "paragraphs": [
+        "Select three accounts with different spending levels and conversion objectives. Establish a baseline for manual review time and record campaign settings. During the first cycle, keep the process read-only where possible and compare findings against native reports.",
+        "If a network change is justified, obtain client authorization, define an evaluation window and avoid simultaneous unrelated edits. Reassess after the relevant conversion lag. A short pilot can establish workflow fit, but cannot establish long-term incremental performance."
+      ],
+      "bullets": [
+        "Track review minutes, relevant findings, unsupported suggestions and duplicate alerts.",
+        "Document the decision owner, affected campaign and planned follow-up.",
+        "Compare operating costs and reviewer workload before expanding the subscription."
+      ]
+    },
+    {
+      "heading": "Methodology and limitations",
+      "paragraphs": [
+        "Prepared by TruOpt.ai using public Google Ads, Optmyzr and Opteo documentation checked on December 15, 2026. Practitioner discussions informed evaluation questions, not vendor ratings. This is a documented workflow comparison, not an independent live-account test. Plan entitlements, comparative accuracy, pricing and ROI have not been verified. Network comparisons are observational; reporting availability and controls may differ by campaign type and account."
+      ]
+    },
+    {
+      "heading": "Frequently asked questions",
+      "paragraphs": [
+        "Should I always disable Google Search Partners? No. Review the client's objective, qualified outcomes, measurement reliability and available budget before making a decision.",
+        "Does a placement report show which partner website generated the highest ROAS? The documented full placement report lists sites and impressions. Do not infer website-level returns from those fields.",
+        "Can AI optimization software replace Google Ads network reporting? No. Use source reports to verify evidence and evaluate how the software assists decisions.",
+        "When is paid audit software worthwhile? When repeatable diagnostic work, portfolio oversight or approval friction creates measurable operational costs that the tool can address."
+      ]
+    },
+    {
+      "heading": "Explore a human-approved optimization workflow",
+      "paragraphs": [
+        "If your agency already has network reports but struggles to turn findings into accountable decisions, explore TruOpt.ai. Evaluate its Google Ads account audits, Guardian alerts and explainable recommendations against your existing review process. Keep marketers responsible for approving consequential optimizations, and retain specialist network reporting for the evidence it provides."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Google Ads Help — About the Google Search Network",
+      "url": "https://support.google.com/google-ads/answer/1722047?hl=en"
+    },
+    {
+      "label": "Google Ads Help — Search Partner Network full placement reporting",
+      "url": "https://support.google.com/google-ads/answer/17078188?hl=en-111-0"
+    },
+    {
+      "label": "Optmyzr Help Center — Performance Comparison",
+      "url": "https://help.optmyzr.com/en/articles/3075324-performance-comparison-user-guide"
+    },
+    {
+      "label": "Opteo Help Docs — Algorithm Settings Overview",
+      "url": "https://opteo.com/docs/en/articles/15922578-algorithm-settings-overview"
+    }
+  ]
+}
