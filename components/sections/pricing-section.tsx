@@ -164,7 +164,11 @@ export function PricingSection() {
                 { name: t('features.enterpriseScaling'), value: true },
             ],
             cta: t('contactSales'),
-            href: "mailto:info@thumbsad.com?subject=Enterprise%20Paketi%20Hakkında%20Toplantı%20Talebi",
+            href: `mailto:info@thumbsad.com?subject=${encodeURIComponent(
+                locale === "tr"
+                    ? "Enterprise Paketi Hakkında Toplantı Talebi"
+                    : "Meeting request about the TruOpt.ai Enterprise plan"
+            )}`,
             popular: false,
         },
     ]
