@@ -4,7 +4,7 @@ import { getPublishedPosts } from "@/lib/blog";
 const site = "https://www.truopt.ai";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const publicPaths = ["/", "/tr", "/pricing", "/tr/pricing", "/contact", "/privacy-policy", "/cookie-policy", "/terms-of-use", "/disclaimer", "/copyright-notice", "/kvkk", "/refund-policy", "/blog"];
+  const publicPaths = ["/", "/tr", "/pricing", "/tr/pricing", "/contact", "/tr/contact", "/privacy-policy", "/cookie-policy", "/terms-of-use", "/disclaimer", "/copyright-notice", "/kvkk", "/refund-policy", "/blog"];
   const pages: MetadataRoute.Sitemap = publicPaths.map((path) => ({
     url: site + path,
     changeFrequency: path === "/blog" ? "weekly" : "monthly",
