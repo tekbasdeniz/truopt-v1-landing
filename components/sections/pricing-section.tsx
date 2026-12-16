@@ -101,9 +101,8 @@ export function PricingSection() {
             isCustom: false,
             monthlyPriceId: PADDLE_PRICE_IDS.basicMonthly,
             annualPriceId: PADDLE_PRICE_IDS.basicAnnual,
-            usdPrice: 29,
-            fallbackMonthly: locale === "tr" ? "₺990" : "$29",
-            fallbackAnnual: locale === "tr" ? "₺790" : "$24",
+            fallbackMonthly: locale === "tr" ? 990 : 29,
+            fallbackAnnual: locale === "tr" ? 790 : 24,
             description: t('plans.basic.description'),
             features: [
                 { name: t('features.accountCapacity'), value: t('features.upTo3Accounts') },
@@ -124,9 +123,8 @@ export function PricingSection() {
             isCustom: false,
             monthlyPriceId: PADDLE_PRICE_IDS.proMonthly,
             annualPriceId: PADDLE_PRICE_IDS.proAnnual,
-            usdPrice: 69,
-            fallbackMonthly: locale === "tr" ? "₺2.350" : "$69",
-            fallbackAnnual: locale === "tr" ? "₺1.875" : "$57",
+            fallbackMonthly: locale === "tr" ? 2350 : 69,
+            fallbackAnnual: locale === "tr" ? 1875 : 57,
             description: t('plans.pro.description'),
             features: [
                 { name: t('features.accountCapacity'), value: t('features.upTo10Accounts') },
@@ -148,9 +146,8 @@ export function PricingSection() {
             isCustom: true,
             monthlyPriceId: undefined as string | undefined,
             annualPriceId: undefined as string | undefined,
-            usdPrice: undefined as number | undefined,
-            fallbackMonthly: "",
-            fallbackAnnual: "",
+            fallbackMonthly: undefined,
+            fallbackAnnual: undefined,
             description: t('plans.enterprise.description'),
             features: [
                 { name: t('features.accountCapacity'), value: t('features.unlimited') },
@@ -174,32 +171,35 @@ export function PricingSection() {
     ]
 
     const getFormattedPriceInfo = (
-        priceData: PriceData | undefined, 
-        fallbackPrice: string, 
-        isAnnualPlan: boolean, 
-        usdPrice?: number
+        priceData: PriceData | undefined,
+        fallbackMonthlyAmount: number | undefined,
+        isAnnualPlan: boolean
     ) => {
+        if (fallbackMonthlyAmount === undefined) return { formattedPrice: "", dailyNote: "" }
+
         const isTr = locale === "tr"
+        const region = isTr ? "tr-TR" : "en-US"
+        const rawAmount = priceData ? (isTr ? priceData.rawTotal : priceData.rawSubtotal) : 0
+        const usePreview = priceData && priceData.rawTotal > 0 && Number.isFinite(rawAmount) && rawAmount > 0
+        const currency = usePreview ? priceData.currencyCode : (isTr ? "TRY" : "USD")
 
-        if (!priceData || !priceData.rawTotal) {
-            return {
-                formattedPrice: fallbackPrice,
-                taxNote: isTr ? `(${usdPrice || 29}$ + tax)` : "(+ tax)",
-            }
-        }
-
-        const baseRawAmount = isTr ? priceData.rawTotal : priceData.rawSubtotal
-        const monthlyAmount = isAnnualPlan ? (baseRawAmount / 12) : baseRawAmount
-
-        const formattedPrice = new Intl.NumberFormat(isTr ? "tr-TR" : "en-US", {
+        // Preview amounts cover the billing period in minor units. Fallbacks are monthly equivalents.
+        const months = isAnnualPlan ? 12 : 1
+        const periodAmount = usePreview ? rawAmount / 100 : fallbackMonthlyAmount * months
+        const formattedPrice = new Intl.NumberFormat(region, {
             style: "currency",
-            currency: priceData.currencyCode,
+            currency,
             maximumFractionDigits: 0,
-        }).format(monthlyAmount / 100)
+        }).format(periodAmount / months)
 
-        const taxNote = isTr ? `(${usdPrice || 29}$ + tax)` : "(+ tax)"
+        const dailyPrice = new Intl.NumberFormat(region, {
+            style: "currency",
+            currency,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        }).format(periodAmount / (isAnnualPlan ? 365 : 30))
 
-        return { formattedPrice, taxNote }
+        return { formattedPrice, dailyNote: `(${dailyPrice}/${isTr ? "gün" : "day"})` }
     }
 
     return (
@@ -267,11 +267,10 @@ export function PricingSection() {
                             const paddlePriceData = activePriceId ? paddlePrices[activePriceId] : undefined
                             const fallbackPrice = isAnnual ? plan.fallbackAnnual : plan.fallbackMonthly
 
-                            const { formattedPrice, taxNote } = getFormattedPriceInfo(
+                            const { formattedPrice, dailyNote } = getFormattedPriceInfo(
                                 paddlePriceData,
-                                fallbackPrice || "",
-                                isAnnual,
-                                plan.usdPrice
+                                fallbackPrice,
+                                isAnnual
                             )
 
                             return (
@@ -302,7 +301,7 @@ export function PricingSection() {
                                         <p className="text-sm text-muted-foreground mt-2 min-h-[40px]">{plan.description}</p>
                                     </div>
 
-                                    {/* Fiyat ve Alt Satırındaki Vergi Notu Kurgusu */}
+                                    {/* Aylık fiyat ve günlük karşılığı */}
                                     <div className="mb-8 min-h-[90px] flex flex-col justify-end">
                                         {plan.isCustom ? (
                                             <div className="text-4xl font-bold">{t('customPrice')}</div>
@@ -317,7 +316,7 @@ export function PricingSection() {
                                                     </span>
                                                 </div>
                                                 <span className="text-xs font-medium text-muted-foreground">
-                                                    {taxNote}
+                                                    {dailyNote}
                                                 </span>
                                             </div>
                                         )}
