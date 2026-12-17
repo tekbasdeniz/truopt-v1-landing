@@ -23,8 +23,15 @@ const LanguageSelector = () => {
     const pathname = usePathname()
     const [isPending, startTransition] = useTransition()
 
+    // The blog is English-only. Offer a named destination instead of a missing translation.
+    const isEnglishBlog = locale === "en" && /^\/blog(?:\/|$)/.test(pathname)
+
     const handleLanguageChange = (newLocale: string) => {
         startTransition(() => {
+            if (isEnglishBlog && newLocale === "tr") {
+                router.push("/", { locale: "tr" })
+                return
+            }
             router.replace(pathname, { locale: newLocale })
         })
     }
@@ -52,7 +59,9 @@ const LanguageSelector = () => {
                         className="cursor-pointer text-xs font-medium py-2 focus:bg-primary/10 focus:text-primary rounded-lg my-0.5"
                         disabled={isPending}
                     >
-                        <span className="flex-1">{lang.label}</span>
+                        <span className="flex-1">
+                            {isEnglishBlog && lang.code === "tr" ? "Türkçe ana sayfa" : lang.label}
+                        </span>
                         {locale === lang.code && <Check className="ml-2 h-3.5 w-3.5 text-primary" />}
                     </DropdownMenuItem>
                 ))}
