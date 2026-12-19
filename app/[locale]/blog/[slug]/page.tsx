@@ -113,6 +113,13 @@ export default async function BlogArticle({ params }: Props) {
                   to see how your team can review a Google Ads recommendation before approving it.
                 </p>
               )}
+              {post.slug === "best-ai-tools-google-ads-optimization-human-approval-2026" && (
+                <p className="mb-12 text-foreground/90 leading-7">
+                  Managing multiple client accounts?{" "}
+                  <Link href="/blog/google-ads-optimization-software-agencies-2026" className="text-accent font-semibold underline underline-offset-4">Compare Google Ads optimization software for agencies</Link>{" "}
+                  and use the pilot checklist to test approvals and team handoffs.
+                </p>
+              )}
               {post.references.length > 0 && (
                 <section className="border-t border-border pt-8 mt-16">
                   <h2 className="text-xl font-semibold mb-4">Further reading and sources</h2>
