@@ -120,6 +120,13 @@ export default async function BlogArticle({ params }: Props) {
                   and use the pilot checklist to test approvals and team handoffs.
                 </p>
               )}
+              {post.slug === "google-ads-auto-apply-recommendations-agency-audit" && (
+                <p className="mb-12 text-foreground/90 leading-7">
+                  Deciding which recommendations need human approval?{" "}
+                  <Link href="/blog/google-ads-ai-audit-tools-comparison-agencies-2026" className="text-accent font-semibold underline underline-offset-4">Compare Google Ads audit tools</Link>{" "}
+                  by the evidence they show and who can approve changes across client accounts.
+                </p>
+              )}
               {post.references.length > 0 && (
                 <section className="border-t border-border pt-8 mt-16">
                   <h2 className="text-xl font-semibold mb-4">Further reading and sources</h2>
