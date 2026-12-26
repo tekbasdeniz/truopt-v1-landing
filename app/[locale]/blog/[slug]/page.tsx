@@ -109,7 +109,8 @@ export default async function BlogArticle({ params }: Props) {
               )}
               {(post.slug === "google-ads-ai-audit-tools-comparison-agencies-2026" ||
                 post.slug === "google-ads-ai-audit-tools-in-house-marketing-teams-2026" ||
-                post.slug === "google-ads-optimization-software-agencies-2026") && (
+                post.slug === "google-ads-optimization-software-agencies-2026" ||
+                post.slug === "optmyzr-alternatives-google-ads-agencies-human-approval-2026") && (
                 <p className="mb-12 text-foreground/90 leading-7">
                   <Link href="/contact" className="text-accent font-semibold underline underline-offset-4">Book a 15-minute TruOpt.ai demo</Link>{" "}
                   to see how your team can review a Google Ads recommendation before approving it.
