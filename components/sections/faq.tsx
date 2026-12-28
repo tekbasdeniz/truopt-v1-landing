@@ -3,10 +3,12 @@
 import { Container } from "@/components/ui/container"
 import { Plus, Minus } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { useTranslations } from "next-intl"
+import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
 
 const FAQ = () => {
+    const locale = useLocale()
     const t = useTranslations('faq')
     const [openIndex, setOpenIndex] = useState<number | null>(null)
 
@@ -63,6 +65,13 @@ const FAQ = () => {
                         </div>
                     ))}
                 </div>
+                <p className="mt-6 text-center text-sm md:text-base">
+                    <Link href="/blog/google-ads-ai-audit-tools-comparison-agencies-2026" hrefLang="en" className="text-accent font-semibold underline underline-offset-4">
+                        {locale === "tr"
+                            ? "Ajanslar için Google Ads denetim araçlarını karşılaştırın (İngilizce)"
+                            : "Compare Google Ads audit tools for agencies"}
+                    </Link>
+                </p>
             </Container>
         </section>
     )
