@@ -57,7 +57,7 @@ const Footer = () => {
                             <ul className="space-y-2">
                                 {column.links.map((link) => (
                                     <li key={link.name}>
-                                        <Link href={link.href as any} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                                        <Link href={link.href as any} prefetch={false} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                                             {link.name}
                                         </Link>
                                     </li>

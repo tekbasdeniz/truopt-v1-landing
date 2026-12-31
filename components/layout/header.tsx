@@ -79,6 +79,7 @@ const Header = () => {
                             <Link
                                 key={item.name}
                                 href={item.href as any}
+                                prefetch={false}
                                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                             >
                                 {item.name}
@@ -122,6 +123,7 @@ const Header = () => {
                         <Link
                             key={item.name}
                             href={item.href as any}
+                                prefetch={false}
                             className="text-base font-medium text-foreground/80 hover:text-primary py-2"
                             onClick={() => setIsOpen(false)}
                         >
