@@ -25,6 +25,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
   if (locale !== "en") redirect("/blog");
   setRequestLocale("en");
   const posts = getPublishedPosts();
+  const buyerGuide = posts.find((post) => post.slug === "google-ads-audit-tool-vs-optimization-software-buyer-guide-2026");
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -36,6 +37,14 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5">Smarter Google Ads decisions start here.</h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Practical PPC optimization, account auditing and AI automation resources for marketers who want better decisions without giving up control.
+              {buyerGuide && (
+                <>
+                  {" "}
+                  <Link href={"/blog/" + buyerGuide.slug} className="text-accent font-semibold underline underline-offset-4">
+                    Compare Google Ads audit tools and optimization software
+                  </Link>.
+                </>
+              )}
             </p>
           </div>
           {posts.length === 0 ? (
