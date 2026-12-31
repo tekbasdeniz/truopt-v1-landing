@@ -2,7 +2,7 @@
 
 import { Container } from "@/components/ui/container"
 import { Plus, Minus } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
+import { m, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
@@ -50,7 +50,7 @@ const FAQ = () => {
                             </button>
                             <AnimatePresence>
                                 {openIndex === i && (
-                                    <motion.div
+                                    <m.div
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: "auto", opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
@@ -59,14 +59,14 @@ const FAQ = () => {
                                         <div className="px-6 pb-6 text-muted-foreground border-t border-border/50 pt-4 text-sm md:text-base leading-relaxed">
                                             {faq.answer}
                                         </div>
-                                    </motion.div>
+                                    </m.div>
                                 )}
                             </AnimatePresence>
                         </div>
                     ))}
                 </div>
                 <p className="mt-6 text-center text-sm md:text-base">
-                    <Link href="/blog/google-ads-ai-audit-tools-comparison-agencies-2026" hrefLang="en" className="text-accent font-semibold underline underline-offset-4">
+                    <Link href="/blog/google-ads-ai-audit-tools-comparison-agencies-2026" prefetch={false} hrefLang="en" className="text-accent font-semibold underline underline-offset-4">
                         {locale === "tr"
                             ? "Ajanslar için Google Ads denetim araçlarını karşılaştırın (İngilizce)"
                             : "Compare Google Ads audit tools for agencies"}

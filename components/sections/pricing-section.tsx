@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Script from "next/script"
 import { Check, X, CreditCard, Calendar, FileText, Ban } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Container } from "@/components/ui/container"
@@ -29,12 +30,13 @@ export function PricingSection() {
     const t = useTranslations('pricing')
     const locale = useLocale()
     const [isAnnual, setIsAnnual] = React.useState(true)
+    const [paddleReady, setPaddleReady] = React.useState(false)
 
     const [paddlePrices, setPaddlePrices] = React.useState<Record<string, PriceData>>({})
     const [, setLoadingPrices] = React.useState(true)
 
     React.useEffect(() => {
-        if (typeof window === "undefined" || !window.Paddle) {
+        if (!paddleReady || typeof window === "undefined" || !window.Paddle) {
             setLoadingPrices(false)
             return
         }
@@ -93,7 +95,7 @@ export function PricingSection() {
         }
 
         fetchPrices()
-    }, [locale])
+    }, [locale, paddleReady])
 
     const plans = [
         {
@@ -204,6 +206,12 @@ export function PricingSection() {
 
     return (
         <section className="py-24 relative overflow-hidden bg-background">
+            <Script
+                src="https://cdn.paddle.com/paddle/v2/paddle.js"
+                strategy="afterInteractive"
+                onReady={() => setPaddleReady(true)}
+                onError={() => setLoadingPrices(false)}
+            />
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
                 <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl opacity-50" />
                 <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-3xl opacity-50" />

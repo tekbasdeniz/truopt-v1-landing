@@ -93,3 +93,24 @@ body {
     transform: translate(0, 0);
   }
 }
+/* Same ambient movement, driven by CSS instead of per-particle JS. */
+@keyframes ambient-float {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: .2; }
+  50% { transform: translate(var(--ambient-drift), -60px) scale(1.3); opacity: .6; }
+}
+@keyframes ambient-node {
+  0%, 100% { transform: scale(1); opacity: .4; }
+  50% { transform: scale(1.5); opacity: 1; }
+}
+@keyframes ambient-bokeh {
+  0%, 100% { transform: scale(1); opacity: .1; }
+  50% { transform: scale(1.2); opacity: .3; }
+}
+@keyframes ambient-demo {
+  0%, 100% { transform: translateY(0); opacity: .1; }
+  50% { transform: translateY(-20px); opacity: .4; }
+}
+[data-animation-paused="true"] .ambient-motion { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient-motion { animation-play-state: paused !important; }
+}

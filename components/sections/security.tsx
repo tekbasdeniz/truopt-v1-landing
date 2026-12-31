@@ -2,7 +2,7 @@
 
 import { Container } from "@/components/ui/container"
 import { ShieldCheck, Lock, FileText, Database } from "lucide-react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { useTranslations } from "next-intl"
 
 const Security = () => {
@@ -52,7 +52,7 @@ const Security = () => {
             </div>
 
             <Container>
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -69,11 +69,11 @@ const Security = () => {
                     <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                         {t('subtitle')}
                     </p>
-                </motion.div>
+                </m.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
                     {features.map((feature, index) => (
-                        <motion.div
+                        <m.div
                             key={index}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -89,7 +89,7 @@ const Security = () => {
                             <div className="relative h-full p-6 rounded-2xl bg-card/40 backdrop-blur-xl border border-border/30 hover:border-primary/40 transition-all duration-500 hover:scale-[1.02]">
                                 <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
 
-                                <motion.div
+                                <m.div
                                     className="absolute top-4 right-4 w-2 h-2 rounded-full"
                                     style={{ backgroundColor: feature.glowColor }}
                                     animate={{ opacity: [0.3, 1, 0.3], scale: [1, 1.5, 1] }}
@@ -118,7 +118,7 @@ const Security = () => {
                                     <div className="flex items-center gap-2 opacity-60 pt-2">
                                         <div className="flex gap-1">
                                             {[0, 1, 2].map((i) => (
-                                                <motion.div
+                                                <m.div
                                                     key={i}
                                                     className={`w-1 h-1 rounded-full ${feature.iconColor.replace('text-', 'bg-')}`}
                                                     animate={{ opacity: [0.3, 1, 0.3], scale: [1, 1.4, 1] }}
@@ -130,7 +130,7 @@ const Security = () => {
                                     </div>
                                 </div>
                             </div>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </Container>

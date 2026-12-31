@@ -1,19 +1,37 @@
 "use client"
 
 import { Container } from "@/components/ui/container"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Sparkles, Brain, Zap, Rocket } from "lucide-react"
 import { useTranslations } from "next-intl"
 import WaitlistButton from "../ui/waitlist-button"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { seededRandom, useAmbientVisibility } from "@/lib/ambient-animation"
+
+const random = seededRandom(67890)
+const particles = Array.from({ length: 8 }, (_, id) => ({
+    id, x: random() * 100, y: random() * 100, size: random() * 3 + 1,
+    duration: random() * 20 + 15, delay: random() * 5,
+}))
 
 const HowItWorks = () => {
     const t = useTranslations('howItWorks')
     const tNav = useTranslations('nav')
-    const [mounted, setMounted] = useState(false)
+    const sectionRef = useAmbientVisibility()
+    const videoRef = useRef<HTMLVideoElement>(null)
+    const [nearVideo, setNearVideo] = useState(false)
 
     useEffect(() => {
-        setMounted(true)
+        const video = videoRef.current
+        if (!video || !("IntersectionObserver" in window)) return
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setNearVideo(true)
+                observer.disconnect()
+            }
+        }, { rootMargin: "250px" })
+        observer.observe(video)
+        return () => observer.disconnect()
     }, [])
 
     const steps = [
@@ -51,17 +69,8 @@ const HowItWorks = () => {
         },
     ]
 
-    const particles = mounted ? Array.from({ length: 15 }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        duration: Math.random() * 20 + 15,
-        delay: Math.random() * 5,
-    })) : []
-
     return (
-        <section id="how-it-works" className="py-32 relative overflow-hidden bg-secondary/20">
+        <section ref={sectionRef} data-animation-paused="true" id="how-it-works" className="py-32 relative overflow-hidden bg-secondary/20">
             <div className="absolute inset-0 -z-10">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
@@ -69,32 +78,21 @@ const HowItWorks = () => {
                 <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
                 <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px]" />
 
-                {mounted && particles.slice(0, 8).map((particle) => (
-                    <motion.div
+                {particles.map((particle) => (
+                    <div
                         key={particle.id}
-                        className="absolute rounded-full bg-primary/20"
+                        className="absolute rounded-full bg-primary/20 ambient-motion"
                         style={{
-                            left: `${particle.x}%`,
-                            top: `${particle.y}%`,
-                            width: particle.size,
-                            height: particle.size,
-                        }}
-                        animate={{
-                            y: [0, -20, 0],
-                            opacity: [0.1, 0.4, 0.1],
-                        }}
-                        transition={{
-                            duration: particle.duration,
-                            repeat: Infinity,
-                            delay: particle.delay,
-                            ease: "easeInOut",
+                            left: `${particle.x}%`, top: `${particle.y}%`,
+                            width: particle.size, height: particle.size,
+                            animation: `ambient-demo ${particle.duration}s ease-in-out ${particle.delay}s infinite both`,
                         }}
                     />
                 ))}
             </div>
 
             <Container>
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -116,7 +114,10 @@ const HowItWorks = () => {
                         <video 
                             controls 
                             playsInline
-                            preload="auto"
+                            ref={videoRef}
+                            preload={nearVideo ? "metadata" : "none"}
+                            width={1920}
+                            height={1080}
                             controlsList="nodownload noplaybackrate"
                             disablePictureInPicture
                             onContextMenu={(e) => e.preventDefault()}
@@ -131,12 +132,12 @@ const HowItWorks = () => {
                     <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                         {t('subtitle')}
                     </p>
-                </motion.div>
+                </m.div>
 
                 <div className="relative max-w-7xl mx-auto">
                     <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-px -translate-y-1/2 pointer-events-none">
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-                        <motion.div
+                        <m.div
                             className="absolute inset-0 bg-gradient-to-r from-primary/60 to-accent/60"
                             initial={{ scaleX: 0, transformOrigin: "left" }}
                             whileInView={{ scaleX: 1 }}
@@ -147,7 +148,7 @@ const HowItWorks = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
                         {steps.map((step, index) => (
-                            <motion.div
+                            <m.div
                                 key={index}
                                 initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -160,7 +161,7 @@ const HowItWorks = () => {
                                 </div>
 
                                 <div className={`relative h-full p-8 rounded-2xl bg-gradient-to-br ${step.gradient} backdrop-blur-xl border border-border/50 hover:border-primary/50 transition-all duration-500 ${step.glowColor} hover:scale-105`}>
-                                    <motion.div
+                                    <m.div
                                         className="absolute top-4 right-4 w-2 h-2 rounded-full bg-primary"
                                         animate={{
                                             opacity: [0.3, 1, 0.3],
@@ -190,7 +191,7 @@ const HowItWorks = () => {
                                     <div className="mt-6 flex items-center gap-2">
                                         <div className="flex gap-1">
                                             {[0, 1, 2].map((i) => (
-                                                <motion.div
+                                                <m.div
                                                     key={i}
                                                     className={`w-1.5 h-1.5 rounded-full ${step.iconColor.replace('text-', 'bg-')}`}
                                                     animate={{
@@ -210,7 +211,7 @@ const HowItWorks = () => {
 
                                 {index < steps.length - 1 && (
                                     <div className="lg:hidden flex justify-center my-4">
-                                        <motion.div
+                                        <m.div
                                             initial={{ opacity: 0, y: -10 }}
                                             whileInView={{ opacity: 0.5, y: 0 }}
                                             viewport={{ once: true }}
@@ -218,15 +219,15 @@ const HowItWorks = () => {
                                             className="text-primary/50"
                                         >
                                             ↓
-                                        </motion.div>
+                                        </m.div>
                                     </div>
                                 )}
-                            </motion.div>
+                            </m.div>
                         ))}
                     </div>
                 </div>
 
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -238,12 +239,12 @@ const HowItWorks = () => {
                         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 rounded-3xl" />
 
                         <div className="flex items-center gap-3 relative z-10">
-                            <motion.div
+                            <m.div
                                 animate={{ rotate: [0, 360] }}
                                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                             >
                                 <Sparkles className="w-6 h-6 text-primary" />
-                            </motion.div>
+                            </m.div>
                             <h3 className="text-2xl font-bold">{t('cta-title')}</h3>
                         </div>
                         <WaitlistButton wrapperClassName="!min-w-[240px] !h-14 text-base relative z-10">
@@ -253,7 +254,7 @@ const HowItWorks = () => {
                             {t('cta-description')}
                         </p>
                     </div>
-                </motion.div>
+                </m.div>
             </Container>
         </section>
     )
