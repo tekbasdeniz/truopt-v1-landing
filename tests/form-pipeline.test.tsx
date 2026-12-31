@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { POST } from '@/app/api/waitlist/route';
 const { translate } = vi.hoisted(() => ({ translate: (key: string) => key }));
 vi.mock('next-intl', () => ({ useTranslations: () => translate, useLocale: () => 'en' }));
-vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
+vi.mock('sonner', () => ({ toast: { error: vi.fn() }, Toaster: () => null }));
 
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 it('connects the real form, real route and real GA4 helper; only the accepted save emits one business event', async () => {

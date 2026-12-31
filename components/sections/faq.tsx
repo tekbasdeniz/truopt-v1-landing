@@ -2,7 +2,6 @@
 
 import { Container } from "@/components/ui/container"
 import { Plus, Minus } from "lucide-react"
-import { m, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
@@ -39,6 +38,8 @@ const FAQ = () => {
                         >
                             <button
                                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                                aria-expanded={openIndex === i}
+                                aria-controls={`faq-answer-${i}`}
                                 className="flex items-center justify-between w-full p-6 text-left hover:bg-white/5 transition-colors"
                             >
                                 <span className="font-medium pr-4">{faq.question}</span>
@@ -48,20 +49,18 @@ const FAQ = () => {
                                     <Plus className="w-5 h-5 text-muted-foreground shrink-0" />
                                 )}
                             </button>
-                            <AnimatePresence>
-                                {openIndex === i && (
-                                    <m.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: "auto", opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                    >
-                                        <div className="px-6 pb-6 text-muted-foreground border-t border-border/50 pt-4 text-sm md:text-base leading-relaxed">
-                                            {faq.answer}
-                                        </div>
-                                    </m.div>
-                                )}
-                            </AnimatePresence>
+                            <div
+                                id={`faq-answer-${i}`}
+                                className="faq-answer"
+                                data-open={openIndex === i}
+                                aria-hidden={openIndex !== i}
+                            >
+                                <div className="min-h-0 overflow-hidden">
+                                    <div className="px-6 pb-6 text-muted-foreground border-t border-border/50 pt-4 text-sm md:text-base leading-relaxed">
+                                        {faq.answer}
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     ))}
                 </div>

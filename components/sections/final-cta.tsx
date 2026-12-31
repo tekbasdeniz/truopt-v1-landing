@@ -1,5 +1,3 @@
-"use client"
-
 import { Container } from "@/components/ui/container"
 
 import { useTranslations } from "next-intl"
