@@ -14,7 +14,7 @@ const HomeScreen = () => {
     return (
         <div className="min-h-screen flex flex-col">
             <Header />
-            <main className="flex-grow"><HomeMotion>
+            <HomeMotion>
                 <Hero />
                 <Credibility />
                 <Problem />
@@ -22,7 +22,7 @@ const HomeScreen = () => {
                 <Security />
                 <FAQ />
                 <FinalCTA />
-            </HomeMotion></main>
+            </HomeMotion>
             <Footer />
         </div>
     );

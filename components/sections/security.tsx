@@ -1,8 +1,6 @@
-"use client"
-
+import type { CSSProperties } from "react"
 import { Container } from "@/components/ui/container"
 import { ShieldCheck, Lock, FileText, Database } from "lucide-react"
-import { m } from "framer-motion"
 import { useTranslations } from "next-intl"
 
 const Security = () => {
@@ -44,7 +42,7 @@ const Security = () => {
     ]
 
     return (
-        <section id="security" className="py-32 relative overflow-hidden bg-gradient-to-b from-background via-secondary/20 to-background">
+        <section data-ambient-section data-animation-paused="true" id="security" className="py-32 relative overflow-hidden bg-gradient-to-b from-background via-secondary/20 to-background">
             <div className="absolute inset-0 -z-10">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:40px_40px]" />
                 <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
@@ -52,11 +50,8 @@ const Security = () => {
             </div>
 
             <Container>
-                <m.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
+                <div
+                    data-reveal="slide" style={{ "--reveal-duration": "0.6s", "--reveal-delay": "0s", "--reveal-y": "20px", "--reveal-opacity": "1" } as CSSProperties}
                     className="text-center mb-20"
                 >
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 backdrop-blur-xl">
@@ -69,16 +64,13 @@ const Security = () => {
                     <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                         {t('subtitle')}
                     </p>
-                </m.div>
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
                     {features.map((feature, index) => (
-                        <m.div
+                        <div
                             key={index}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                            data-reveal="slide" style={{ "--reveal-duration": "0.5s", "--reveal-delay": `${index * 0.1}s`, "--reveal-y": "30px", "--reveal-opacity": "1" } as CSSProperties}
                             className="relative group"
                         >
                             <div
@@ -89,11 +81,9 @@ const Security = () => {
                             <div className="relative h-full p-6 rounded-2xl bg-card/40 backdrop-blur-xl border border-border/30 hover:border-primary/40 transition-all duration-500 hover:scale-[1.02]">
                                 <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
 
-                                <m.div
-                                    className="absolute top-4 right-4 w-2 h-2 rounded-full"
-                                    style={{ backgroundColor: feature.glowColor }}
-                                    animate={{ opacity: [0.3, 1, 0.3], scale: [1, 1.5, 1] }}
-                                    transition={{ duration: 2, repeat: Infinity, delay: index * 0.3 }}
+                                <div
+                                    className="absolute top-4 right-4 w-2 h-2 rounded-full ambient-motion"
+                                    style={{ backgroundColor: feature.glowColor, animation: `card-dot 2s ease-in-out ${index * 0.3}s infinite both` }}
                                 />
 
                                 <div className="relative flex flex-col items-center text-center space-y-4">
@@ -118,11 +108,10 @@ const Security = () => {
                                     <div className="flex items-center gap-2 opacity-60 pt-2">
                                         <div className="flex gap-1">
                                             {[0, 1, 2].map((i) => (
-                                                <m.div
+                                                <div
                                                     key={i}
-                                                    className={`w-1 h-1 rounded-full ${feature.iconColor.replace('text-', 'bg-')}`}
-                                                    animate={{ opacity: [0.3, 1, 0.3], scale: [1, 1.4, 1] }}
-                                                    transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 + index * 0.1 }}
+                                                    className={`ambient-motion w-1 h-1 rounded-full ${feature.iconColor.replace('text-', 'bg-')}`}
+                                                    style={{ animation: `security-dot 1.5s ease-in-out ${i * 0.2 + index * 0.1}s infinite both` }}
                                                 />
                                             ))}
                                         </div>
@@ -130,7 +119,7 @@ const Security = () => {
                                     </div>
                                 </div>
                             </div>
-                        </m.div>
+                        </div>
                     ))}
                 </div>
             </Container>

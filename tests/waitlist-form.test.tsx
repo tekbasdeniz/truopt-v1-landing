@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 const { translate } = vi.hoisted(() => ({ translate: (key: string) => key }));
 vi.mock('next-intl', () => ({ useTranslations: () => translate, useLocale: () => 'en' }));
 vi.mock('@/lib/analytics', () => ({ trackAcceptedForm: vi.fn() }));
-vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
+vi.mock('sonner', () => ({ toast: { error: vi.fn() }, Toaster: () => null }));
 beforeEach(() => { vi.mocked(trackAcceptedForm).mockClear(); vi.mocked(toast.error).mockClear(); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 function fill() {

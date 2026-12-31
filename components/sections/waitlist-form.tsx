@@ -10,7 +10,7 @@ import { Check, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useTranslations, useLocale } from "next-intl"
 import { useState, useMemo, useRef } from "react"
-import { toast } from "sonner"
+import { toast, Toaster } from "sonner"
 import { requireAcceptedSubmission } from "@/lib/submission"
 import { trackAcceptedForm } from "@/lib/analytics"
 
@@ -108,6 +108,7 @@ const WaitlistForm = () => {
 
     return (
         <section id="waitlist" className="py-20 relative">
+            <Toaster position="top-center" richColors />
             <Container>
                 <div className="max-w-xl mx-auto">
                     <Card className="border-border/50 bg-card/50 backdrop-blur-xl shadow-2xl relative overflow-hidden">
