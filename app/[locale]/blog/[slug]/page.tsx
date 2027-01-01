@@ -108,6 +108,7 @@ export default async function BlogArticle({ params }: Props) {
                 </div>
               )}
               {(post.slug === "google-ads-ai-audit-tools-comparison-agencies-2026" ||
+                post.slug === "google-ads-audit-tool-agency-client-onboarding-2026" ||
                 post.slug === "google-ads-ai-audit-tools-in-house-marketing-teams-2026" ||
                 post.slug === "google-ads-optimization-software-agencies-2026" ||
                 post.slug === "opteo-alternatives-google-ads-ai-approval-workflows-2026" ||
