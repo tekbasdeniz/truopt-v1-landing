@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/container"
 import { Link } from "@/i18n/navigation"
 import Image from "next/image"
+import SiteNavLink from "./site-nav-link"
 import Logo from "@/app/assets/images/logo.webp"
 
 import { useTranslations } from "next-intl"
@@ -57,9 +58,9 @@ const Footer = () => {
                             <ul className="space-y-2">
                                 {column.links.map((link) => (
                                     <li key={link.name}>
-                                        <Link href={link.href as any} prefetch={false} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                                        <SiteNavLink href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                                             {link.name}
-                                        </Link>
+                                        </SiteNavLink>
                                     </li>
                                 ))}
                             </ul>
