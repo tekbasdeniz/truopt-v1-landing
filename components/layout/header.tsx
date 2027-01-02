@@ -10,6 +10,7 @@ import { useTranslations, useLocale } from "next-intl"
 import WaitlistButton from "../ui/waitlist-button"
 import LanguageSelector from "@/components/language-selector"
 import Image from "next/image"
+import SiteNavLink from "./site-nav-link"
 import Logo from "@/app/assets/images/logo.webp"
 
 const Header = () => {
@@ -76,14 +77,13 @@ const Header = () => {
                     {/* Desktop Nav */}
                     <nav className="hidden md:flex items-center space-x-8">
                         {navItems.map((item) => (
-                            <Link
+                            <SiteNavLink
                                 key={item.name}
-                                href={item.href as any}
-                                prefetch={false}
+                                href={item.href}
                                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                             >
                                 {item.name}
-                            </Link>
+                            </SiteNavLink>
                         ))}
                     </nav>
 
@@ -120,15 +120,14 @@ const Header = () => {
             {isOpen && (
                 <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border p-4 flex flex-col space-y-4 animate-in slide-in-from-top-5">
                     {navItems.map((item) => (
-                        <Link
+                        <SiteNavLink
                             key={item.name}
-                            href={item.href as any}
-                                prefetch={false}
+                            href={item.href}
                             className="text-base font-medium text-foreground/80 hover:text-primary py-2"
                             onClick={() => setIsOpen(false)}
                         >
                             {item.name}
-                        </Link>
+                        </SiteNavLink>
                     ))}
                     <div className="pt-4 flex flex-col space-y-3">
                         <a 
